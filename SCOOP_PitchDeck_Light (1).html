@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCOOP — Nutrition Infrastructure for Serious Gyms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:     #F8F6F2;
+  --cream2:    #F2F0EC;
+  --card:      #FFFFFF;
+  --border:    #E4E1DB;
+  --red:       #E8321A;
+  --red-light: #FDECEA;
+  --red-mid:   #FDDAD5;
+  --charcoal:  #1A1A1A;
+  --body:      #5A5A5A;
+  --muted:     #999999;
+  --lime-bg:   #F4FBDA;
+  --lime-text: #4A7A00;
+  --green:     #25D366;
+  --font-head: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ─────────────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(248,246,242,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 58px;
+}
+.nav-logo {
+  font-family: var(--font-head); font-weight: 900; font-size: 22px;
+  color: var(--red); letter-spacing: 1px; text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 4px; }
+.nav-links a {
+  font-family: var(--font-body); font-size: 11px; font-weight: 600;
+  color: var(--body); text-decoration: none;
+  padding: 5px 12px; border-radius: 4px;
+  letter-spacing: 0.8px; text-transform: uppercase;
+  transition: all 0.18s;
+}
+.nav-links a:hover { color: var(--red); background: var(--red-light); }
+.nav-links a.active { background: var(--red); color: #fff; }
+
+/* ── SECTIONS ────────────────────────────────────────────────────── */
+section {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 100px 48px 80px;
+  position: relative; overflow: hidden;
+}
+section:nth-child(odd)  { background: var(--cream); }
+section:nth-child(even) { background: var(--card); }
+
+.inner {
+  width: 100%; max-width: 1100px; margin: 0 auto;
+  position: relative; z-index: 2;
+}
+
+/* ── REVEAL ──────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.08s; }
+.d2 { transition-delay: 0.16s; }
+.d3 { transition-delay: 0.24s; }
+.d4 { transition-delay: 0.32s; }
+.d5 { transition-delay: 0.40s; }
+
+/* ── TYPE ────────────────────────────────────────────────────────── */
+h1, h2, h3 { font-family: var(--font-head); color: var(--charcoal); line-height: 1.05; text-transform: uppercase; }
+h1 { font-size: clamp(40px, 7vw, 82px); font-weight: 900; letter-spacing: -0.5px; }
+h2 { font-size: clamp(30px, 5vw, 56px); font-weight: 900; letter-spacing: -0.5px; }
+h3 { font-size: clamp(16px, 2vw, 22px); font-weight: 800; }
+.red { color: var(--red); }
+.label {
+  font-family: var(--font-body); font-weight: 700; font-size: 10px;
+  color: var(--red); letter-spacing: 2.5px; text-transform: uppercase;
+  margin-bottom: 14px; display: block;
+}
+.sub {
+  font-size: 17px; color: var(--body); max-width: 600px;
+  line-height: 1.65; font-weight: 400;
+}
+.big-num {
+  font-family: var(--font-head); font-weight: 900;
+  font-size: clamp(52px, 8vw, 96px);
+  color: var(--red); line-height: 1; letter-spacing: -1px;
+}
+.accent-bar {
+  width: 44px; height: 4px;
+  background: var(--red); border-radius: 2px;
+  margin: 20px 0;
+}
+
+/* ── CARDS ───────────────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 30px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+}
+.card-red { background: var(--red-light); border-color: var(--red-mid); }
+.card-cream { background: var(--cream2); border-color: var(--border); }
+
+.card-num {
+  font-family: var(--font-head); font-weight: 900; font-size: 52px;
+  color: var(--red); line-height: 1; margin-bottom: 10px;
+}
+.card-label {
+  font-family: var(--font-head); font-weight: 900; font-size: 20px;
+  color: var(--charcoal); text-transform: uppercase; margin-bottom: 12px;
+}
+.card-body { font-size: 14px; color: var(--body); line-height: 1.65; }
+
+/* Icon circle */
+.icon-wrap {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--red-light);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+}
+.icon-wrap svg { width: 20px; height: 20px; color: var(--red); }
+
+/* ── GRIDS ───────────────────────────────────────────────────────── */
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+
+/* ── RED BAND ────────────────────────────────────────────────────── */
+.red-band {
+  background: var(--red);
+  margin: -100px -48px 0; padding: 48px 48px 44px;
+  margin-bottom: 48px;
+}
+.red-band h2 { color: #fff; }
+.red-band .label { color: rgba(255,255,255,0.6); }
+
+/* ── STEP FLOW ───────────────────────────────────────────────────── */
+.steps {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+  position: relative; margin-top: 56px;
+}
+.steps::before {
+  content: ''; position: absolute;
+  top: 26px; left: 12%; right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red), var(--red-mid));
+}
+.step { text-align: center; padding: 0 12px; position: relative; }
+.step-circle {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px; font-family: var(--font-head);
+  font-weight: 900; font-size: 20px; position: relative; z-index: 1;
+}
+.step-circle.active { background: var(--red); color: #fff; }
+.step-circle.inactive { background: var(--cream2); border: 2px solid var(--border); color: var(--red); }
+.step h4 {
+  font-family: var(--font-head); font-weight: 800; font-size: 16px;
+  color: var(--charcoal); text-transform: uppercase; margin-bottom: 8px;
+}
+.step p { font-size: 13px; color: var(--body); line-height: 1.55; }
+
+/* ── TABLE ───────────────────────────────────────────────────────── */
+.earnings-wrap {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+}
+.earnings-table { width: 100%; border-collapse: collapse; }
+.earnings-table th {
+  background: var(--red); color: #fff;
+  font-family: var(--font-head); font-weight: 800; font-size: 13px;
+  padding: 14px 20px; text-align: left;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.earnings-table td {
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+.earnings-table tr:last-child td { border-bottom: none; }
+.earnings-table tr:hover td { background: var(--cream); }
+.earnings-table .tier { font-family: var(--font-head); font-weight: 800; font-size: 17px; color: var(--charcoal); text-transform: uppercase; }
+.earnings-table .members { color: var(--muted); font-size: 13px; }
+.earnings-table .amount { font-family: var(--font-head); font-weight: 800; font-size: 20px; color: var(--red); }
+.earnings-table .annual { font-size: 13px; color: var(--body); }
+
+/* ── GUARANTEE BOXES ─────────────────────────────────────────────── */
+.guarantee {
+  border: 1.5px solid var(--red-mid);
+  border-left: 4px solid var(--red);
+  background: var(--red-light);
+  border-radius: 10px; padding: 22px 24px;
+}
+.guarantee .g-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--red); margin-bottom: 8px;
+}
+.guarantee .g-val {
+  font-family: var(--font-head); font-weight: 900; font-size: 22px;
+  color: var(--charcoal); text-transform: uppercase; margin-bottom: 4px;
+}
+.guarantee .g-sub { font-size: 13px; color: var(--body); }
+
+.guarantee-dark {
+  border-color: var(--border);
+  border-left-color: var(--charcoal);
+  background: var(--cream2);
+}
+
+/* ── SKU ITEMS ───────────────────────────────────────────────────── */
+.sku-item {
+  background: var(--cream2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 18px;
+  transition: all 0.22s;
+}
+.sku-item:hover {
+  border-color: var(--red); background: var(--red-light);
+  transform: translateY(-3px);
+}
+.sku-item.featured {
+  background: var(--red-light); border-color: var(--red-mid);
+  border-top: 3px solid var(--red);
+}
+.sku-emoji { font-size: 24px; margin-bottom: 8px; display: block; }
+.sku-label {
+  font-family: var(--font-head); font-weight: 800; font-size: 14px;
+  color: var(--charcoal); text-transform: uppercase; margin-bottom: 3px;
+}
+.sku-brands { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+/* ── BRANDS ROW ──────────────────────────────────────────────────── */
+.brands-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.brand-tag {
+  background: var(--cream2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 7px 14px;
+  font-family: var(--font-head); font-weight: 700; font-size: 12px;
+  color: var(--body); text-transform: uppercase; letter-spacing: 0.5px;
+  transition: all 0.18s;
+}
+.brand-tag:hover { border-color: var(--red); color: var(--red); background: var(--red-light); }
+
+/* ── PROMISE CARDS ───────────────────────────────────────────────── */
+.promise {
+  display: flex; gap: 18px; align-items: flex-start;
+  background: var(--cream2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px;
+  transition: all 0.22s;
+}
+.promise:hover { border-color: var(--red-mid); box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+.promise-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: var(--red); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+.promise-icon svg { width: 20px; height: 20px; color: #fff; }
+.promise h4 {
+  font-family: var(--font-head); font-weight: 800; font-size: 16px;
+  color: var(--charcoal); text-transform: uppercase; margin-bottom: 6px;
+}
+.promise p { font-size: 13.5px; color: var(--body); line-height: 1.6; }
+
+/* ── STAT CARDS ──────────────────────────────────────────────────── */
+.stat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 36px 28px; text-align: center;
+  transition: all 0.22s;
+}
+.stat-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.07); border-color: var(--red-mid); }
+.stat-num {
+  font-family: var(--font-head); font-weight: 900;
+  font-size: clamp(38px,5vw,58px); color: var(--red); line-height: 1;
+  letter-spacing: -1px;
+}
+.stat-label {
+  font-family: var(--font-head); font-weight: 700; font-size: 14px;
+  color: var(--charcoal); text-transform: uppercase;
+  margin: 8px 0 10px; letter-spacing: 0.5px;
+}
+.stat-sub { font-size: 13px; color: var(--body); line-height: 1.6; }
+
+/* ── TERM ROWS ───────────────────────────────────────────────────── */
+.term {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--cream2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 20px;
+  font-size: 14px; color: var(--body);
+  transition: all 0.18s;
+}
+.term:hover { border-color: var(--border); }
+.term-get {
+  background: var(--red-light); border-color: var(--red-mid);
+}
+.term-check {
+  width: 26px; height: 26px; flex-shrink: 0;
+  border-radius: 50%; background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+}
+.term-check svg { width: 13px; height: 13px; color: #fff; }
+.term-dot {
+  width: 8px; height: 8px; flex-shrink: 0;
+  border-radius: 50%; background: var(--muted);
+}
+.term strong { color: var(--charcoal); font-weight: 600; }
+
+/* ── WHY SCOOP ───────────────────────────────────────────────────── */
+.why-wrap {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+}
+.why-item {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 28px 30px; border-bottom: 1px solid var(--border);
+  transition: background 0.18s;
+}
+.why-item:last-child { border-bottom: none; }
+.why-item:hover { background: var(--cream); }
+.why-num {
+  font-family: var(--font-head); font-weight: 900; font-size: 13px;
+  color: var(--red); flex-shrink: 0; width: 24px;
+  text-transform: uppercase; letter-spacing: 0.5px; padding-top: 3px;
+}
+.why-head {
+  font-family: var(--font-head); font-weight: 800; font-size: 17px;
+  color: var(--charcoal); text-transform: uppercase; margin-bottom: 6px;
+}
+.why-body { font-size: 14px; color: var(--body); line-height: 1.65; }
+
+/* ── METRIC PILLS ────────────────────────────────────────────────── */
+.metrics-row { display: flex; gap: 14px; margin-top: 28px; }
+.metric {
+  flex: 1; background: var(--cream2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px; text-align: center;
+}
+.metric-val {
+  font-family: var(--font-head); font-weight: 900; font-size: 32px;
+  color: var(--red); line-height: 1;
+}
+.metric-label { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+/* ── CALLOUT BARS ────────────────────────────────────────────────── */
+.callout-red {
+  background: var(--red); border-radius: 10px;
+  padding: 18px 28px; text-align: center;
+  font-family: var(--font-head); font-weight: 900;
+  font-size: 18px; color: #fff;
+  letter-spacing: 3px; text-transform: uppercase;
+}
+.callout-dark {
+  background: var(--charcoal); border-radius: 10px;
+  padding: 22px 28px;
+}
+.callout-dark p {
+  font-size: 15px; color: rgba(255,255,255,0.75);
+  font-style: italic; line-height: 1.6; text-align: center;
+}
+.callout-lime {
+  background: var(--lime-bg);
+  border: 1px solid #DAEEA0; border-radius: 10px;
+  padding: 14px 24px;
+  font-size: 13.5px; color: var(--lime-text);
+  font-weight: 600; text-align: center;
+}
+
+/* ── HERO SPLIT ──────────────────────────────────────────────────── */
+#hero {
+  padding: 0; min-height: 100vh;
+  display: grid; grid-template-columns: 2fr 3fr;
+}
+.hero-left {
+  background: var(--red);
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  padding: 80px 48px 48px;
+}
+.hero-right {
+  background: var(--cream);
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 80px 56px 56px;
+}
+.hero-wordmark {
+  font-family: var(--font-head); font-weight: 900; font-size: 88px;
+  color: #fff; line-height: 0.9; letter-spacing: -2px; text-transform: uppercase;
+}
+.hero-sub-left {
+  font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6;
+  font-weight: 400;
+}
+.hero-location {
+  font-family: var(--font-body); font-weight: 700; font-size: 10px;
+  color: rgba(255,255,255,0.5); letter-spacing: 3px; text-transform: uppercase;
+}
+.hero-headline {
+  font-family: var(--font-head); font-weight: 900;
+  font-size: clamp(36px, 5.5vw, 68px);
+  color: var(--charcoal); line-height: 1.0; letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+.hero-stats {
+  display: flex; gap: 32px; margin-top: 48px;
+  padding-top: 32px; border-top: 1px solid var(--border);
+}
+.hero-stat-val {
+  font-family: var(--font-head); font-weight: 900; font-size: 30px;
+  color: var(--red); line-height: 1;
+}
+.hero-stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ── CTA SECTION ─────────────────────────────────────────────────── */
+#cta {
+  padding: 0; min-height: 100vh;
+  display: grid; grid-template-columns: 2fr 3fr;
+}
+.cta-left {
+  background: var(--red);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 48px;
+}
+.cta-left h2 { color: #fff; font-size: clamp(28px,4vw,52px); }
+.cta-left .cta-sub { font-size: 14px; color: rgba(255,255,255,0.65); margin-top: 16px; line-height: 1.65; }
+.cta-right {
+  background: var(--cream);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 56px;
+}
+.contact-block { margin-bottom: 28px; }
+.contact-label {
+  font-size: 9px; font-weight: 700; color: var(--red);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px;
+}
+.contact-val {
+  font-family: var(--font-head); font-weight: 800; font-size: 22px;
+  color: var(--charcoal); text-transform: uppercase; letter-spacing: 0.3px;
+}
+.cta-wa {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--green); color: #fff;
+  font-family: var(--font-head); font-weight: 800; font-size: 16px;
+  padding: 14px 28px; border-radius: 8px; text-decoration: none;
+  transition: all 0.2s; letter-spacing: 0.5px; text-transform: uppercase;
+  margin-top: 12px;
+}
+.cta-wa:hover { background: #1eb858; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.3); }
+.footer-line {
+  font-size: 12px; color: var(--muted); margin-top: 32px;
+  padding-top: 20px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+
+/* ── BUTTONS ─────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--red); color: #fff;
+  font-family: var(--font-head); font-weight: 800; font-size: 15px;
+  padding: 13px 28px; border-radius: 8px; border: none; cursor: pointer;
+  text-decoration: none; transition: all 0.18s;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.btn:hover { background: #d12a14; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,50,26,0.25); }
+.btn-outline {
+  background: transparent; color: var(--red);
+  border: 2px solid var(--red);
+}
+.btn-outline:hover { background: var(--red-light); transform: translateY(-2px); box-shadow: none; }
+.print-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted); font-size: 12px; font-family: var(--font-body);
+  padding: 8px 14px; border-radius: 6px; cursor: pointer;
+  transition: all 0.18s;
+}
+.print-btn:hover { border-color: var(--red); color: var(--red); }
+
+/* ── DIVIDERS ────────────────────────────────────────────────────── */
+.sec-divider {
+  font-family: var(--font-head); font-weight: 900;
+  font-size: clamp(80px, 14vw, 160px);
+  color: rgba(232,50,26,0.04); line-height: 1;
+  position: absolute; bottom: -10px; left: 0; right: 0;
+  text-align: center; user-select: none; pointer-events: none;
+  white-space: nowrap; overflow: hidden; letter-spacing: -4px;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  section { padding: 80px 24px 60px; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps::before { display: none; }
+  #hero, #cta { grid-template-columns: 1fr; }
+  .hero-left, .cta-left { padding: 70px 28px 40px; }
+  .hero-right, .cta-right { padding: 40px 28px 60px; }
+  .hero-wordmark { font-size: 64px; }
+  .metrics-row { flex-wrap: wrap; }
+  .footer-line { flex-direction: column; }
+}
+
+@media print {
+  nav, .print-btn { display: none !important; }
+  section { min-height: auto; page-break-after: always; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  #hero, #cta { display: block; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SCOOP</div>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#how">How it works</a>
+    <a href="#earn">What you earn</a>
+    <a href="#members">Members</a>
+    <a href="#commitment">Commitment</a>
+    <a href="#terms">Terms</a>
+    <a href="#cta">Let's talk</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     01 HERO
+════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-left reveal">
+    <div>
+      <div class="hero-wordmark">SCOOP</div>
+      <p class="hero-sub-left" style="margin-top:20px;">
+        Nutrition Infrastructure<br>for Serious Gyms
+      </p>
+    </div>
+    <div>
+      <div class="hero-stats" style="border-color:rgba(255,255,255,0.15);margin-top:0;padding-top:0;border:none;flex-direction:column;gap:16px;">
+        <div>
+          <div class="hero-stat-val" style="color:#fff;">35+</div>
+          <div class="hero-stat-label" style="color:rgba(255,255,255,0.5);">Premium SKUs</div>
+        </div>
+        <div>
+          <div class="hero-stat-val" style="color:#fff;">₹0</div>
+          <div class="hero-stat-label" style="color:rgba(255,255,255,0.5);">Cost to your gym</div>
+        </div>
+        <div>
+          <div class="hero-stat-val" style="color:#fff;">24/7</div>
+          <div class="hero-stat-label" style="color:rgba(255,255,255,0.5);">Always on, always stocked</div>
+        </div>
+      </div>
+      <div class="hero-location" style="margin-top:32px;">Delhi NCR</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="reveal d1">
+      <p class="label">Partnership Opportunity</p>
+      <h1 class="hero-headline">Your gym earns<br><span class="red">while your<br>members train.</span></h1>
+    </div>
+    <p class="sub reveal d2" style="margin-top:24px;">
+      SCOOP places a fully managed nutrition station in your gym. Zero cost. Zero ops. Passive income from Day 1.
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:36px;" class="reveal d3">
+      <a href="#earn" class="btn">Explore the Partnership</a>
+      <a href="#how" class="btn btn-outline">See how it works</a>
+    </div>
+    <div class="hero-stats reveal d4">
+      <div>
+        <div class="hero-stat-val">₹1.2L</div>
+        <div class="hero-stat-label">Max annual passive</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">15%</div>
+        <div class="hero-stat-label">Rev-share to you</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">Day 1</div>
+        <div class="hero-stat-label">Income starts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     02 PROBLEM
+════════════════════════════════════════════════ -->
+<section id="problem">
+  <div class="inner">
+    <span class="label reveal">The Problem</span>
+    <h2 class="reveal d1">Three things costing<br>your gym every month.</h2>
+    <div class="accent-bar reveal d2"></div>
+    <div class="grid-3" style="margin-top:40px;">
+      <div class="card card-cream reveal d2">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">01 · Revenue leak</div>
+        <h3 style="margin-bottom:12px;">Your members are buying nutrition on Amazon.</h3>
+        <p class="card-body">Supplement spend is leaving your ecosystem every single month. You built the community. Someone else captures the revenue.</p>
+      </div>
+      <div class="card card-cream reveal d3">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        </div>
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">02 · Ops overhead</div>
+        <h3 style="margin-bottom:12px;">A supplement counter costs you more than it earns.</h3>
+        <p class="card-body">Staff, expiry dates, cash handling. It sounds simple. Most gyms that try it burn out within 6 months.</p>
+      </div>
+      <div class="card card-cream reveal d4">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+        </div>
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">03 · Wrong fit</div>
+        <h3 style="margin-bottom:12px;">Your current vending option is a junk food machine.</h3>
+        <p class="card-body">Nothing on the market was built for premium gyms — until now.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sec-divider">PROBLEM</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     03 SOLUTION
+════════════════════════════════════════════════ -->
+<section id="solution">
+  <div class="inner">
+    <div class="red-band reveal">
+      <span class="label">Introducing SCOOP</span>
+      <h2>A premium nutrition station.<br>Fully managed. Built for gyms like yours.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal d2" style="border-top:3px solid var(--red);">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg>
+        </div>
+        <div class="card-num">35+</div>
+        <div class="card-label">SKUs</div>
+        <p class="card-body">Protein sachets, pre-workout, BCAA, electrolytes, bars, RTD shakes, coffee, healthy snacks — the full spectrum.</p>
+      </div>
+      <div class="card reveal d3" style="border-top:3px solid var(--red);">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </div>
+        <div class="card-num">Smart</div>
+        <div class="card-label">Machine</div>
+        <p class="card-body">UPI, card, NFC. Zero cash friction. IoT-monitored remotely. Transaction in under 30 seconds.</p>
+      </div>
+      <div class="card reveal d4" style="border-top:3px solid var(--red);">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="card-num">Done</div>
+        <div class="card-label">For You</div>
+        <p class="card-body">We install it. We stock it. We maintain it. We monitor it. You do nothing — except collect your share.</p>
+      </div>
+    </div>
+    <div class="callout-dark reveal d5" style="margin-top:24px;">
+      <p>"Not a vending machine. <strong style="color:#fff;">A nutrition counter that runs itself.</strong>"</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     04 HOW IT WORKS
+════════════════════════════════════════════════ -->
+<section id="how">
+  <div class="inner">
+    <span class="label reveal">How It Works</span>
+    <h2 class="reveal d1">Four steps. You're involved<br>in exactly <span class="red">one.</span></h2>
+    <div class="accent-bar reveal d2"></div>
+    <div class="steps reveal d2">
+      <div class="step">
+        <div class="step-circle inactive">01</div>
+        <h4>We Install</h4>
+        <p>We bring the machine, set it up, co-brand it with your gym. You pay nothing.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle inactive">02</div>
+        <h4>We Stock</h4>
+        <p>35+ premium SKUs loaded in. IoT monitoring. Restocked within 48 hours, always.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle inactive">03</div>
+        <h4>Members Buy</h4>
+        <p>UPI, card, NFC. Payment in 30 seconds. Pre-workout, protein, bars — all of it.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle active">04</div>
+        <h4>You Earn</h4>
+        <p>15% of every sale. Deposited monthly. Passive. Transparent report. Zero effort.</p>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:40px;gap:16px;">
+      <div class="promise reveal d3">
+        <div>
+          <h4 style="font-family:var(--font-head);font-weight:800;font-size:15px;color:var(--charcoal);text-transform:uppercase;margin-bottom:6px;">The only thing we need from you</h4>
+          <p style="font-size:14px;color:var(--body);">4×2 feet of floor space. One power outlet. A 24-month exclusivity agreement that protects your partnership.</p>
+        </div>
+      </div>
+      <div class="promise reveal d4">
+        <div>
+          <h4 style="font-family:var(--font-head);font-weight:800;font-size:15px;color:var(--charcoal);text-transform:uppercase;margin-bottom:6px;">Everything else is our problem</h4>
+          <p style="font-size:14px;color:var(--body);">Machine CapEx. Inventory. Maintenance. Restocking. Monitoring. Reporting. All of it. Every single part.</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout-red reveal d5" style="margin-top:20px;">
+      ZERO COST &nbsp;·&nbsp; ZERO OPS &nbsp;·&nbsp; ZERO RISK
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     05 WHAT YOU EARN
+════════════════════════════════════════════════ -->
+<section id="earn">
+  <div class="inner">
+    <span class="label reveal">What You Earn</span>
+    <div class="reveal d1">
+      <div class="big-num">₹60,000 – 1,20,000</div>
+      <p style="font-family:var(--font-head);font-weight:700;font-size:20px;color:var(--body);margin-top:8px;text-transform:uppercase;letter-spacing:0.5px;">Per year. Passively. From one 4×2 feet corner of your gym.</p>
+    </div>
+    <div class="accent-bar reveal d2"></div>
+    <div class="grid-2" style="margin-top:32px;align-items:start;gap:24px;">
+      <div class="reveal d2">
+        <div class="earnings-wrap">
+          <table class="earnings-table">
+            <thead>
+              <tr>
+                <th>Gym Size</th>
+                <th>Members</th>
+                <th>Monthly</th>
+                <th>Annual</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tier">Standard</span></td>
+                <td><span class="members">700–900</span></td>
+                <td><span class="amount">₹5–6K</span></td>
+                <td><span class="annual">₹60–72K</span></td>
+              </tr>
+              <tr>
+                <td><span class="tier">Growth</span></td>
+                <td><span class="members">900–1,200</span></td>
+                <td><span class="amount">₹7–8K</span></td>
+                <td><span class="annual">₹84–96K</span></td>
+              </tr>
+              <tr>
+                <td><span class="tier">Premium</span></td>
+                <td><span class="members">1,200+</span></td>
+                <td><span class="amount" style="font-size:22px;">₹9–10K</span></td>
+                <td><span class="annual" style="font-weight:700;color:var(--charcoal);font-size:15px;">₹1.08–1.2L</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="reveal d3" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="guarantee">
+          <div class="g-label">Pilot Guarantee</div>
+          <div class="g-val">₹3,000/month guaranteed</div>
+          <div class="g-sub">First 3 months. Regardless of sales volume. Your floor. Our risk.</div>
+        </div>
+        <div class="guarantee guarantee-dark">
+          <div class="g-label" style="color:var(--charcoal);">90-Day Exit Clause</div>
+          <div class="g-val">Not satisfied? We leave.</div>
+          <div class="g-sub">No questions. No penalties. Machine removed. Done.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec-divider">EARN</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     06 WHAT MEMBERS GET
+════════════════════════════════════════════════ -->
+<section id="members">
+  <div class="inner">
+    <span class="label reveal">What Your Members Get</span>
+    <h2 class="reveal d1">35+ SKUs. Pre-workout<br>to post-workout. <span class="red">24/7.</span></h2>
+    <div class="accent-bar reveal d2"></div>
+    <div class="grid-4" style="margin-top:36px;">
+      <div class="sku-item featured reveal d2">
+        <span class="sku-emoji">🥛</span>
+        <div class="sku-label">Whey Protein</div>
+        <div class="sku-brands">Nakpro · AS-IT-IS<br>Avvatar · MB</div>
+      </div>
+      <div class="sku-item reveal d2">
+        <span class="sku-emoji">⚡</span>
+        <div class="sku-label">Pre-Workout</div>
+        <div class="sku-brands">Multiple variants<br>Powder sachets</div>
+      </div>
+      <div class="sku-item reveal d3">
+        <span class="sku-emoji">💊</span>
+        <div class="sku-label">BCAA & EAA</div>
+        <div class="sku-brands">Intra-workout<br>Recovery blends</div>
+      </div>
+      <div class="sku-item reveal d3">
+        <span class="sku-emoji">💧</span>
+        <div class="sku-label">Electrolytes</div>
+        <div class="sku-brands">Fast&Up · Nakpro<br>ORS pouches</div>
+      </div>
+      <div class="sku-item reveal d3">
+        <span class="sku-emoji">🍫</span>
+        <div class="sku-label">Protein Bars</div>
+        <div class="sku-brands">Yogabar · RiteBite<br>MuscleBlaze Bar</div>
+      </div>
+      <div class="sku-item reveal d4">
+        <span class="sku-emoji">🧋</span>
+        <div class="sku-label">RTD Shakes</div>
+        <div class="sku-brands">Whole Truth<br>Epigamia Whey</div>
+      </div>
+      <div class="sku-item reveal d4">
+        <span class="sku-emoji">☕</span>
+        <div class="sku-label">Coffee & Tea</div>
+        <div class="sku-brands">Premium sachets<br>Green tea blends</div>
+      </div>
+      <div class="sku-item reveal d5">
+        <span class="sku-emoji">🥜</span>
+        <div class="sku-label">Healthy Snacks</div>
+        <div class="sku-brands">Nuts · Protein puffs<br>More</div>
+      </div>
+    </div>
+    <p style="font-family:var(--font-head);font-weight:700;font-size:16px;color:var(--muted);text-align:center;margin-top:28px;text-transform:uppercase;letter-spacing:0.5px;" class="reveal d5">
+      Trusted brands. Fair prices. Available at 5am or 11pm.
+    </p>
+    <div class="brands-row reveal d5">
+      <div class="brand-tag">Nakpro</div>
+      <div class="brand-tag">AS-IT-IS</div>
+      <div class="brand-tag">Avvatar</div>
+      <div class="brand-tag">MuscleBlaze</div>
+      <div class="brand-tag">Whole Truth</div>
+      <div class="brand-tag">Epigamia</div>
+      <div class="brand-tag">Yogabar</div>
+      <div class="brand-tag">RiteBite</div>
+      <div class="brand-tag">Fast&Up</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     07 MEMBER EXPERIENCE
+════════════════════════════════════════════════ -->
+<section>
+  <div class="inner">
+    <span class="label reveal">The Member Experience</span>
+    <h2 class="reveal d1">Your members get a premium nutrition counter.<br><span class="red">Your gym gets the credit.</span></h2>
+    <div class="accent-bar reveal d2"></div>
+    <div class="grid-3" style="margin-top:40px;">
+      <div class="card reveal d2">
+        <div class="card-num">01</div>
+        <h3 style="margin-bottom:12px;text-transform:uppercase;">No cash. No queue.</h3>
+        <p class="card-body">UPI, card, NFC. Transaction in under 30 seconds. Members don't have to ask anyone for anything. It just works.</p>
+      </div>
+      <div class="card reveal d3">
+        <div class="card-num">02</div>
+        <h3 style="margin-bottom:12px;text-transform:uppercase;">Everything in one place.</h3>
+        <p class="card-body">Before training, during, after — protein, pre-workout, BCAA, bars, electrolytes. One machine. Every need covered.</p>
+      </div>
+      <div class="card reveal d4">
+        <div class="card-num">03</div>
+        <h3 style="margin-bottom:12px;text-transform:uppercase;">Prices they trust.</h3>
+        <p class="card-body">Curated brands at honest prices. Not gym-counter markup. Members notice. And they come back for it.</p>
+      </div>
+    </div>
+    <div class="callout-red reveal d5" style="margin-top:24px;">
+      "When your machine delivers, your gym's reputation grows."
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     08 OUR COMMITMENT
+════════════════════════════════════════════════ -->
+<section id="commitment">
+  <div class="inner">
+    <span class="label reveal">Our Commitment</span>
+    <h2 class="reveal d1">We run it. You never<br>have to <span class="red">think about it.</span></h2>
+    <div class="accent-bar reveal d2"></div>
+    <div class="grid-2" style="margin-top:40px;">
+      <div class="promise reveal d2">
+        <div class="promise-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <h4>48-Hour Restocking SLA</h4>
+          <p>Machine is never empty for long. We monitor remotely and restock before your members notice.</p>
+        </div>
+      </div>
+      <div class="promise reveal d3">
+        <div class="promise-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <div>
+          <h4>Same-Week Maintenance</h4>
+          <p>Any issue resolved within 7 days. We own the machine — it's entirely our problem to fix.</p>
+        </div>
+      </div>
+      <div class="promise reveal d3">
+        <div class="promise-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l11 13L23 6"/></svg>
+        </div>
+        <div>
+          <h4>Remote IoT Monitoring</h4>
+          <p>We know before you do. Real-time stock alerts, machine status — monitored 24/7, automatically.</p>
+        </div>
+      </div>
+      <div class="promise reveal d4">
+        <div class="promise-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div>
+          <h4>Monthly Performance Report</h4>
+          <p>Transparent numbers every month. What sold, total revenue, your share. Clean and on time.</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout-lime reveal d5" style="margin-top:20px;">
+      <strong>24-month exclusivity</strong> — no competing vending machine gets placed in your gym during the partnership.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     09 WHY NOW
+════════════════════════════════════════════════ -->
+<section>
+  <div class="inner">
+    <span class="label reveal">Why Now</span>
+    <h2 class="reveal d1">Delhi's premium gym members<br>are already spending.<br><span class="red">The question is where.</span></h2>
+    <div class="accent-bar reveal d2"></div>
+    <div class="grid-3" style="margin-top:40px;">
+      <div class="stat-card reveal d2">
+        <div class="stat-num">12M+</div>
+        <div class="stat-label">Gym Members in India</div>
+        <p class="stat-sub">Penetration under 1%. The growth is happening right now, in cities like yours.</p>
+      </div>
+      <div class="stat-card reveal d3">
+        <div class="stat-num">₹3,000Cr</div>
+        <div class="stat-label">Nutrition Market in India</div>
+        <p class="stat-sub">Majority is captured online — not in gyms. Your members are already buying.</p>
+      </div>
+      <div class="stat-card reveal d4">
+        <div class="stat-num">#1</div>
+        <div class="stat-label">Delhi NCR Leads Premium Gym Growth</div>
+        <p class="stat-sub">Gurgaon, South Delhi, Noida — where serious members train and spend.</p>
+      </div>
+    </div>
+    <div class="callout-dark reveal d5" style="margin-top:24px;">
+      <p>Your members will buy their nutrition somewhere. <strong style="color:#fff;">SCOOP makes sure it happens inside your gym.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     10 PARTNERSHIP TERMS
+════════════════════════════════════════════════ -->
+<section id="terms">
+  <div class="inner">
+    <span class="label reveal">Partnership Terms</span>
+    <h2 class="reveal d1">What you give us.<br><span class="red">What you get back.</span></h2>
+    <div class="accent-bar reveal d2"></div>
+    <div class="grid-2" style="margin-top:40px;align-items:start;">
+      <div class="reveal d2">
+        <p style="font-size:10px;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;">What You Give Us</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="term">
+            <div class="term-dot"></div>
+            <span>4×2 feet of floor or wall space</span>
+          </div>
+          <div class="term">
+            <div class="term-dot"></div>
+            <span>One power outlet</span>
+          </div>
+          <div class="term">
+            <div class="term-dot"></div>
+            <span>A 24-month exclusivity agreement</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d3">
+        <p style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;">What You Get</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="term term-get">
+            <div class="term-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span><strong>Everything else handled by us</strong></span>
+          </div>
+          <div class="term term-get">
+            <div class="term-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span><strong>Passive income from Day 1 — 15% rev-share</strong></span>
+          </div>
+          <div class="term term-get">
+            <div class="term-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span><strong>3-month pilot guarantee — ₹3,000/month min.</strong></span>
+          </div>
+          <div class="term term-get">
+            <div class="term-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span><strong>90-day exit clause — no questions, no penalties</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="callout-red reveal d4" style="margin-top:28px;font-size:22px;">
+      ZERO COST &nbsp;&nbsp;·&nbsp;&nbsp; ZERO RISK &nbsp;&nbsp;·&nbsp;&nbsp; ZERO OPS
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     11 WHY SCOOP
+════════════════════════════════════════════════ -->
+<section>
+  <div class="inner">
+    <span class="label reveal">Why SCOOP</span>
+    <h2 class="reveal d1">We are not a vendor.<br><span class="red">We are your nutrition partner.</span></h2>
+    <div class="accent-bar reveal d2"></div>
+    <div class="grid-2" style="margin-top:40px;align-items:start;gap:24px;">
+      <div class="why-wrap reveal d2">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div>
+            <div class="why-head">Delhi-native operators. We service machines ourselves.</div>
+            <p class="why-body">We respond within 24 hours. Not a distant corporate with a helpdesk. When your machine needs attention, a real person from Delhi shows up.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div>
+            <div class="why-head">Built specifically for premium gyms.</div>
+            <p class="why-body">The SKU mix, machine quality, and co-branded design reflect your gym's standards. This doesn't look like it was placed by a random vendor.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div>
+            <div class="why-head">Skin in the game.</div>
+            <p class="why-body">We own the machine. We own the ops risk. We only earn when your members buy. Our incentives are aligned with yours — completely.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d3">
+        <div class="metrics-row" style="flex-direction:column;">
+          <div class="metric">
+            <div class="metric-val">[X]</div>
+            <div class="metric-label">Gyms across Delhi NCR</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">[X]</div>
+            <div class="metric-label">Machines deployed</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">24hr</div>
+            <div class="metric-label">Response guarantee</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     12 CTA
+════════════════════════════════════════════════ -->
+<section id="cta">
+  <div class="cta-left reveal">
+    <div class="nav-logo" style="font-size:32px;margin-bottom:28px;">SCOOP</div>
+    <h2>Ready to add<br>₹60,000 –<br>1,20,000/year<br>to your gym<br>with zero effort?</h2>
+    <p class="cta-sub">A 20-minute conversation is all it takes. We'll walk you through everything and get a machine in your gym within two weeks of a yes.</p>
+  </div>
+  <div class="cta-right reveal d2">
+    <h2 style="font-size:clamp(36px,5vw,64px);margin-bottom:40px;">Let's talk.</h2>
+    <div class="contact-block">
+      <div class="contact-label">WhatsApp / Phone</div>
+      <div class="contact-val">+91 XXXXX XXXXX</div>
+    </div>
+    <div class="contact-block">
+      <div class="contact-label">Email</div>
+      <div class="contact-val">hello@scoop.in</div>
+    </div>
+    <div class="contact-block">
+      <div class="contact-label">Website</div>
+      <div class="contact-val">[website placeholder]</div>
+    </div>
+    <a href="https://wa.me/91XXXXXXXXXX" class="cta-wa">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp Us
+    </a>
+    <div class="footer-line">
+      <span>SCOOP &nbsp;·&nbsp; Delhi NCR &nbsp;·&nbsp; Premium Nutrition Infrastructure for Serious Gyms</span>
+      <button class="print-btn" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Download PDF
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // Active nav
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  const navIo = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => navIo.observe(s));
+</script>
+</body>
+</html>
